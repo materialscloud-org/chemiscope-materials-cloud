@@ -2,6 +2,8 @@ export const MCA_API = "https://archive.materialscloud.org/api/records";
 
 export const DEFAULT_DATASET_REF = "arginine-kpcovr-0.55-chemiscope.json";
 
+// NOTE/FIXME: The cors handling in here is possible to probably fully drop for MCA
+
 /**
  * Build the download URL for one file of an archive record. The `filename`
  * query parameter carries the original file key, which we need to detect .gz
@@ -53,6 +55,7 @@ export function isExternalUrl(value) {
  */
 export function parseArchiveFileUrl(url) {
   var raw = url;
+  
   var proxyPrefix = "https://cors.materialscloud.org/";
   if (raw.indexOf(proxyPrefix) === 0) {
     raw = raw.slice(proxyPrefix.length);
